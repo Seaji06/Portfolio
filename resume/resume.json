@@ -1,0 +1,69 @@
+{
+  "name": "Cedric John Lim",
+  "title": "Freelance Full-Stack Developer | Python | Automation | Web Applications",
+  "contact": {
+    "phone": "+639912230130",
+    "email": "limcedricjohn@gmail.com",
+    "location": "Poblacion III Carcar City, Cebu 6019",
+    "portfolio": "https://seaji06.github.io/Portfolio/",
+    "github": "https://github.com/Seaji06"
+  },
+  "summary": "Freelance full-stack developer who builds websites, web applications, automation, and custom software tailored to specific requirements. I work across frontend, backend, databases, APIs, and integrations, and I keep improving products after launch. I use AI-assisted development tools to speed up exploration, debugging, and iteration, then review, test, and own the result.",
+  "skills": {
+    "languages": ["Python", "JavaScript", "Java"],
+    "frontend": ["React", "Vite", "HTML", "CSS"],
+    "backend": ["Python", "Django", "APIs"],
+    "database": ["Supabase", "SQL"],
+    "automation": ["Python", "Selenium", "Browser automation"],
+    "tools": ["Git", "GitHub", "Cursor", "AI-assisted development tools"]
+  },
+  "experience": [
+    {
+      "title": "Freelance Full-Stack Developer",
+      "organization": "Freelance",
+      "dates": "2023 - present",
+      "description": "Building and maintaining websites, web applications, automation tools, and custom software tailored to different requirements.",
+      "bullets": [
+        "Build responsive websites and web applications; develop frontend and backend functionality.",
+        "Design database-driven applications and integrate third-party APIs and services.",
+        "Build automation using Python and Selenium; develop custom workflows and business tools.",
+        "Troubleshoot production issues; improve performance and reliability; add features to existing applications.",
+        "Built Python desktop tools with Tkinter, librosa, sounddevice, and numpy."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "CodingNexus",
+      "role": "Full-Stack Developer",
+      "context": "Capstone",
+      "url": "https://codingnexus.onrender.com/",
+      "description": "Learning platform for BSIT students.",
+      "bullets": [
+        "Built the application as the full-stack developer: interactive lessons, educational games, and progress tracking."
+      ],
+      "tech": ["Python", "Django", "JavaScript", "Tailwind CSS"]
+    },
+    {
+      "name": "Python automation and desktop tools",
+      "role": "Freelance",
+      "dates": "2023 - present",
+      "description": "Scripts and small tools for scraping, browser automation, and usable desktop workflows.",
+      "bullets": [
+        "Selenium scraping and repetitive browser tasks.",
+        "Tkinter interfaces for automation workflows.",
+        "Real-time audio processing with librosa, sounddevice, and numpy."
+      ],
+      "tech": ["Python", "Selenium", "Tkinter", "numpy"]
+    }
+  ],
+  "ai": "I use AI as a development accelerator for exploring solutions, writing boilerplate, debugging, refactoring, researching APIs, and iterating faster. I still review, test, and understand the code I ship.",
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "institution": "Cebu Technological University - Argao Campus",
+      "dates": "2021 - 2025"
+    }
+  ],
+  "references": []
+}

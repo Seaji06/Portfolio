@@ -3,167 +3,514 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seaji - Backend Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Cedric John Lim — Freelance Full-Stack Developer</title>
+    <meta name="description" content="Cedric John Lim is a freelance full-stack developer. I build websites, web applications, automation, and custom software tailored to your needs.">
+    <meta name="author" content="Cedric John Lim">
+    <link rel="canonical" href="https://seaji06.github.io/Portfolio/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cedric John Lim — Freelance Full-Stack Developer">
+    <meta property="og:description" content="Websites, web apps, automation, and custom software — built around your needs.">
+    <meta property="og:url" content="https://seaji06.github.io/Portfolio/">
+    <meta property="og:image" content="https://seaji06.github.io/Portfolio/assets/profile.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cedric John Lim — Freelance Full-Stack Developer">
+    <meta name="twitter:description" content="Tell me what you need built. I'll figure out how to build it.">
+    <meta name="twitter:image" content="https://seaji06.github.io/Portfolio/assets/profile.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/icon.png">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#3b82f6',
-                        secondary: '#1e40af'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="apple-touch-icon" href="assets/profile.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-gray-50">
-    <nav class="fixed w-full bg-white/90 backdrop-blur-sm shadow-md z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="text-2xl font-bold text-emerald-600">Portfolio</div>
-                <div class="md:hidden">
-                    <button id="menu-toggle" class="text-gray-600 hover:text-emerald-600 focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-                <ul class="hidden md:flex space-x-8">
-                    <li><a href="#home" class="hover:text-emerald-600 transition-colors">Home</a></li>
-                    <li><a href="#about" class="hover:text-emerald-600 transition-colors">About</a></li>
-                    <li><a href="#projects" class="hover:text-emerald-600 transition-colors">Projects</a></li>
-                    <li><a href="#contact" class="hover:text-emerald-600 transition-colors">Contact</a></li>
-                </ul>
-            </div>
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="md:hidden hidden">
-                <ul class="pt-4 pb-3 space-y-3">
-                    <li><a href="#home" class="block hover:text-emerald-600 transition-colors">Home</a></li>
-                    <li><a href="#about" class="block hover:text-emerald-600 transition-colors">About</a></li>
-                    <li><a href="#projects" class="block hover:text-emerald-600 transition-colors">Projects</a></li>
-                    <li><a href="#contact" class="block hover:text-emerald-600 transition-colors">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-50">
-        <div class="text-center">
-            <div class="mb-8">
-                <img src="https://github.com/Seaji06.png" alt="Profile" class="w-32 h-32 rounded-full mx-auto border-4 border-primary shadow-lg">
-            </div>
-            <h1 class="text-5xl font-bold mb-4">Hello, I'm <span class="text-primary">Seaji</span></h1>
-            <p class="text-xl text-gray-600 mb-8">Fullstack Developer | Python Developer | Tech Enthusiast</p>
-            <div class="flex justify-center gap-4 mb-8">
-                <a href="https://github.com/Seaji06" target="_blank" 
-                   class="bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-all transform hover:scale-105">
-                    <i class="fab fa-github mr-2"></i> GitHub
-                </a>
-                <a href="assets/Cedric - Resume.pdf" target="_blank" 
-                   class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-all transform hover:scale-105">
-                    <i class="fas fa-file-alt mr-2"></i> View CV/Resume
-                </a>
-                <a href="#contact" 
-                   class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-secondary transition-all transform hover:scale-105">
-                    Contact Me
-                </a>
-            </div>
+    <header class="site-header" id="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="#home">
+                <span class="brand-mark" aria-hidden="true">CL</span>
+                <span class="brand-text">Cedric John Lim</span>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                <span aria-hidden="true"></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#build">Services</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#automation">Automation</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a class="nav-cta" href="resume/resume.html" target="_blank" rel="noopener noreferrer">
+                        View Resume
+                    </a>
+                </li>
+            </ul>
         </div>
-    </section>
+    </header>
 
-    <section id="about" class="py-20 px-6">
-        <div class="container mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-16">About Me</h2>
-            <div class="max-w-3xl mx-auto">
-                <p class="text-lg text-gray-700 mb-8">
-                    A dedicated Backend Developer specializing in Python development. 
-                    I focus on building efficient server-side applications and database systems, 
-                    with a strong foundation in web development using Django and Flask frameworks.
-                </p>
+    <main id="main">
+        <section class="hero" id="home">
+            <div class="wrap hero-grid">
                 <div>
-                    <h3 class="text-2xl font-semibold mb-4">Skills</h3>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">HTML</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">CSS</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">JavaScript</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Python</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Django</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Flask</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">MySQL</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">PostgreSQL</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Firebase</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Git</span>
-                        <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-full">Database Design</span>
+                    <div class="eyebrow">
+                        <span class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Freelance Full-Stack Developer
+                        </span>
+                        <span class="status-pill">Tailored to your needs</span>
+                    </div>
+                    <h1>
+                        <span>Build it your way.</span>
+                        <span class="soft">Software tailored to how you work.</span>
+                    </h1>
+                    <p class="hero-copy">
+                        I build modern websites, web applications, automation tools, and custom software
+                        tailored to your specific needs. No fixed template. Your idea, your requirements,
+                        your solution.
+                    </p>
+                    <p class="hero-support">Websites · Web apps · Automation · Custom software · APIs</p>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" href="#work">View My Work</a>
+                        <a class="btn btn-ghost" href="#contact">Let's Build Something</a>
+                        <a class="btn btn-soft" href="resume/resume.html" target="_blank" rel="noopener noreferrer">View Resume</a>
+                    </div>
+                    <div class="social-row">
+                        <a class="icon-link" href="https://github.com/Seaji06" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.67.42.37.79 1.09.79 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+                        </a>
+                        <a href="mailto:limcedricjohn@gmail.com">limcedricjohn@gmail.com</a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="projects" class="py-20 px-6 bg-gray-50">
-        <div class="container mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-16">Featured Projects</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all hover:-translate-y-2 hover:shadow-xl">
-                    <div class="h-48 bg-gradient-to-r from-purple-500 to-indigo-700 flex items-center justify-center text-white text-5xl">
-                        <i class="fas fa-graduation-cap"></i>
+                <aside class="terminal" aria-label="Developer snapshot">
+                    <div class="terminal-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        cedric — zsh
                     </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">CodingNexus</h3>
-                        <p class="text-gray-600 mb-4">
-                            CodingNexus was my university thesis/capstone project, where I served as the full stack developer. 
-                            It is a Google Classroom-inspired platform created for BSIT students, featuring interactive lessons and educational games to help practice and reinforce IT concepts. 
-                            The system includes progress tracking and engaging activities tailored to the BSIT curriculum.
+                    <div class="terminal-body" id="terminal-body">
+                        <div><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+                        <p class="out">cedric john lim · freelance full-stack developer</p>
+                        <div><span class="prompt">$</span> <span class="cmd">what-i-build</span></div>
+                        <p class="out">websites · web apps · automation · custom software</p>
+                        <div><span class="prompt">$</span> <span class="cmd">approach</span></div>
+                        <p class="out">tailored to your requirements</p>
+                        <div><span class="prompt">$</span> <span class="cmd">next</span></div>
+                        <p class="out">tell me what you need built<span class="caret" aria-hidden="true"></span></p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">About</p>
+                    <h2>Tell me what you need. I'll figure out how to build it.</h2>
+                </div>
+                <div class="about-grid reveal">
+                    <img class="portrait" src="assets/profile.jpg" width="160" height="160" alt="Portrait of Cedric John Lim">
+                    <div class="about-copy">
+                        <p>
+                            I'm a freelance full-stack developer. I turn ideas and real-world problems
+                            into software that actually fits the way you work — not a one-size-fits-all template.
                         </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">Python</span>
-                            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">Django</span>
-                            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">Tailwind CSS</span>
-                            <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">JavaScript</span>
-                        </div>
-                        <div class="flex gap-3">
-                            <a href="https://codingnexus.onrender.com/" target="_blank" 
-                               class="text-primary hover:text-secondary inline-flex items-center">
-                                <i class="fas fa-external-link-alt mr-2"></i> Live Demo
-                            </a>
-                            <span class="text-gray-300">|</span>
-                            <span class="text-gray-500 inline-flex items-center">
-                                <i class="fas fa-lock mr-2"></i> Private Repository
-                            </span>
-                        </div>
+                        <p>
+                            That can mean a responsive website, a full web application, an automation tool,
+                            or a custom system. I work across <strong>frontend</strong>, <strong>backend</strong>,
+                            <strong>databases</strong>, <strong>APIs</strong>, <strong>automation</strong>,
+                            <strong>integrations</strong>, <strong>maintenance</strong>, and <strong>optimization</strong>.
+                        </p>
+                        <p>
+                            You bring the requirement. I build around it, then keep improving the software
+                            as those requirements change.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="py-20 px-6 bg-gradient-to-br from-blue-50 via-white to-blue-50">
-        <div class="container mx-auto max-w-2xl">
-            <h2 class="text-4xl font-bold text-center mb-16">Get in Touch</h2>
-            <div class="text-center bg-white p-8 rounded-xl shadow-lg">
-                <p class="text-gray-600 mb-8">Feel free to reach out to me via email:</p>
-                <a href="mailto:limcedricjohn@gmail.com" 
-                   class="inline-flex items-center bg-primary text-white px-8 py-4 rounded-lg hover:bg-secondary transition-all transform hover:scale-105">
-                    <i class="fas fa-envelope mr-3"></i>
-                    Send me an email
-                </a>
+        <section class="section" id="build">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">What I can build for you</p>
+                    <h2>Websites, apps, automation, and the pieces in between.</h2>
+                    <p class="lede">Everything is shaped around your goals, your workflow, and your requirements.</p>
+                </div>
+                <div class="build-grid">
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">01</span>
+                        <h3>Websites</h3>
+                        <p>Modern, responsive websites tailored to your brand, goals, and requirements.</p>
+                    </article>
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">02</span>
+                        <h3>Web applications</h3>
+                        <p>Custom applications with dashboards, authentication, databases, forms, and workflows.</p>
+                    </article>
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">03</span>
+                        <h3>Custom software</h3>
+                        <p>Software designed around a specific process, workflow, or business requirement.</p>
+                    </article>
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">04</span>
+                        <h3>Automation</h3>
+                        <p>Python scripts and browser automation that eliminate repetitive work.</p>
+                    </article>
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">05</span>
+                        <h3>APIs &amp; integrations</h3>
+                        <p>Connect your application with the services and APIs you already use.</p>
+                    </article>
+                    <article class="card build-card reveal">
+                        <span class="build-index" aria-hidden="true">06</span>
+                        <h3>Maintenance &amp; improvements</h3>
+                        <p>Fix bugs, add features, improve performance, and keep existing applications evolving.</p>
+                    </article>
+                </div>
             </div>
-            <div class="flex justify-center space-x-6 mt-12">
-                <a href="https://github.com/Seaji06" target="_blank" 
-                   class="text-2xl text-gray-600 hover:text-primary transform hover:scale-110 transition-all">
-                    <i class="fab fa-github"></i>
-                </a>
-                <!-- Add more social links as needed -->
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="bg-gray-900 text-white py-8 text-center">
-        <p>&copy; 2025 Seaji. All rights reserved.</p>
+        <section class="section featured" id="process">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Built around your needs</p>
+                    <h2>Your idea. Your requirements. Your solution.</h2>
+                    <p class="lede">
+                        No two projects are exactly the same. I build software around your requirements
+                        instead of forcing your workflow into a generic template.
+                    </p>
+                </div>
+                <div class="process-grid">
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">01</span>
+                        <h3>Understand</h3>
+                        <p>The idea, the requirements, and the actual problem to solve.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">02</span>
+                        <h3>Plan</h3>
+                        <p>Choose the technical approach that fits the work, not the other way around.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">03</span>
+                        <h3>Build</h3>
+                        <p>Develop the website, application, automation, or system.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">04</span>
+                        <h3>Test</h3>
+                        <p>Debug, refine, and make sure everything works the way it should.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">05</span>
+                        <h3>Ship</h3>
+                        <p>Deploy the finished solution so you can start using it.</p>
+                    </article>
+                    <article class="card reveal">
+                        <span class="build-index" aria-hidden="true">06</span>
+                        <h3>Improve</h3>
+                        <p>Keep adding features, fixing issues, and improving the software when you need it.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="work">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Selected work</p>
+                    <h2>Things I've built.</h2>
+                    <p class="lede">A mix of web applications, automation, and Python tools — each shaped around a specific requirement.</p>
+                </div>
+                <div class="selected-grid">
+                    <article class="card reveal">
+                        <p class="project-label">Web application</p>
+                        <h3>Custom web application</h3>
+                        <p>
+                            A custom web application combining modern frontend development, backend services,
+                            database functionality, and third-party integrations. Designed around specific
+                            workflow requirements — including payments, messaging, maps, and file storage when needed.
+                        </p>
+                        <div class="chips">
+                            <span class="chip">React</span>
+                            <span class="chip">JavaScript</span>
+                            <span class="chip">Vite</span>
+                            <span class="chip">APIs</span>
+                            <span class="chip">Supabase</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <p class="project-label">Full-stack</p>
+                        <h3>CodingNexus</h3>
+                        <p>
+                            A learning platform for BSIT students: interactive lessons, educational games,
+                            and progress tracking. Built as a full-stack web application.
+                        </p>
+                        <div class="chips">
+                            <span class="chip">Python</span>
+                            <span class="chip">Django</span>
+                            <span class="chip">JavaScript</span>
+                            <span class="chip">Tailwind CSS</span>
+                        </div>
+                        <div class="cta-row" style="margin-top:18px;margin-bottom:0">
+                            <a class="btn btn-ghost" href="https://codingnexus.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <p class="project-label">Automation</p>
+                        <h3>Browser automation system</h3>
+                        <p>
+                            Python and Selenium automation designed to reduce repetitive browser-based work,
+                            with a desktop interface when the script needed to be usable without a terminal.
+                        </p>
+                        <div class="chips">
+                            <span class="chip">Python</span>
+                            <span class="chip">Selenium</span>
+                            <span class="chip">Tkinter</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <p class="project-label">Python</p>
+                        <h3>Real-time audio processing application</h3>
+                        <p>
+                            Desktop audio tools for silence removal, feature extraction, and similarity matching —
+                            built with librosa, sounddevice, and numpy.
+                        </p>
+                        <div class="chips">
+                            <span class="chip">Python</span>
+                            <span class="chip">numpy</span>
+                            <span class="chip">librosa</span>
+                            <span class="chip">sounddevice</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Experience</p>
+                    <h2>Freelance Full-Stack Developer</h2>
+                    <p class="lede">2023 — Present</p>
+                </div>
+                <article class="freelance-card reveal">
+                    <p>
+                        Building and maintaining websites, web applications, automation tools, and custom software
+                        tailored to different requirements.
+                    </p>
+                    <ul class="capability-list">
+                        <li>Build responsive websites and web applications.</li>
+                        <li>Develop frontend and backend functionality.</li>
+                        <li>Design database-driven applications.</li>
+                        <li>Integrate third-party APIs and services.</li>
+                        <li>Build automation using Python and Selenium.</li>
+                        <li>Develop custom workflows and business tools.</li>
+                        <li>Troubleshoot and fix production issues.</li>
+                        <li>Improve application performance and reliability.</li>
+                        <li>Add new features and continuously improve existing applications.</li>
+                    </ul>
+                    <div class="chips">
+                        <span class="chip">React</span>
+                        <span class="chip">JavaScript</span>
+                        <span class="chip">HTML / CSS</span>
+                        <span class="chip">Vite</span>
+                        <span class="chip">Python</span>
+                        <span class="chip">APIs</span>
+                        <span class="chip">Supabase</span>
+                        <span class="chip">Selenium</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="automation">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Python &amp; automation</p>
+                    <h2>I also build the tools behind the browser.</h2>
+                    <p class="lede">
+                        Alongside websites and web applications, I write Python for browser automation,
+                        scraping, data processing, and small desktop tools.
+                    </p>
+                </div>
+                <div class="auto-grid">
+                    <article class="card reveal">
+                        <div class="card-top">
+                            <h3>Browser automation</h3>
+                            <span class="code-tag">selenium</span>
+                        </div>
+                        <p>Selenium scripts for repetitive browser tasks — clicking, filling, and checking that should not be done by hand twice.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-top">
+                            <h3>Web scraping</h3>
+                            <span class="code-tag">python</span>
+                        </div>
+                        <p>Collecting and reshaping data from the web when a UI is the only interface available. The goal is a script you can run again.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-top">
+                            <h3>Desktop tools</h3>
+                            <span class="code-tag">tkinter</span>
+                        </div>
+                        <p>Tkinter interfaces around automation and live data so the tool is usable without living in a terminal.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-top">
+                            <h3>Audio processing</h3>
+                            <span class="code-tag">numpy</span>
+                        </div>
+                        <p>Real-time audio tools with librosa, sounddevice, and numpy for silence removal, feature extraction, and similarity matching.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ai">
+            <div class="wrap split">
+                <div>
+                    <p class="kicker">AI-assisted development</p>
+                    <h2>Build faster. Think deeper.</h2>
+                    <p class="lede">
+                        I use AI-assisted development tools to explore solutions, understand unfamiliar APIs,
+                        generate boilerplate, debug, refactor, test ideas, and iterate faster.
+                    </p>
+                    <p class="lede">
+                        I still review the code, understand the implementation, debug problems, test the
+                        application, and make the technical decisions. AI helps me move faster. I still build the solution.
+                    </p>
+                </div>
+                <div class="use-grid">
+                    <article class="card reveal">
+                        <h3>Explore</h3>
+                        <p>Try approaches quickly when the API is unfamiliar or the design space is wide.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Draft</h3>
+                        <p>Generate boilerplate and first-pass implementations I can read and edit.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Debug</h3>
+                        <p>Narrow down failures faster — then verify the fix against the running system.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Own</h3>
+                        <p>Review, test, and decide. If I can't explain it, it isn't done.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="stack">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="kicker">Technical skills</p>
+                    <h2>The tools I reach for.</h2>
+                </div>
+                <div class="stack-grid">
+                    <article class="stack-card card">
+                        <h3>Languages</h3>
+                        <ul>
+                            <li>Python</li>
+                            <li>JavaScript</li>
+                            <li>Java</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>React</li>
+                            <li>Vite</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Django</li>
+                            <li>Python</li>
+                            <li>APIs</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card card">
+                        <h3>Database &amp; services</h3>
+                        <ul>
+                            <li>Supabase</li>
+                            <li>SQL</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card card">
+                        <h3>Automation</h3>
+                        <ul>
+                            <li>Selenium</li>
+                            <li>Browser automation</li>
+                            <li>Python scripting</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card card">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Cursor</li>
+                            <li>AI-assisted development</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <div class="wrap">
+                <article class="edu reveal">
+                    <div class="edu-head">
+                        <div>
+                            <p class="kicker">Education</p>
+                            <h3>Bachelor of Science in Information Technology</h3>
+                            <p>Cebu Technological University — Argao Campus</p>
+                        </div>
+                        <span class="when">2021 — 2025</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="wrap">
+                <div class="contact-box reveal">
+                    <p class="kicker">Have an idea?</p>
+                    <h2>Let's turn it into something that works.</h2>
+                    <p class="sub">Tell me what you need built.</p>
+                    <p class="lede">A website, a web application, custom software, or a workflow that should not still be done by hand — email is the fastest way.</p>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" href="mailto:limcedricjohn@gmail.com">Let's Build Something</a>
+                        <a class="btn btn-ghost" href="https://github.com/Seaji06" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a class="btn btn-soft" href="resume/resume.html" target="_blank" rel="noopener noreferrer">View Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© 2026 Cedric John Lim. Built around the work. Reviewed by me.</p>
+            <p><a href="mailto:limcedricjohn@gmail.com">limcedricjohn@gmail.com</a></p>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
