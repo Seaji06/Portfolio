@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ServiceFlow service business CRM demo."><meta name="theme-color" content="#f5f7fb">
+<title>ServiceFlow — Service Business CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./"><span class="brand-mark">S</span><span>serviceflow<small>SERVICE WORKSPACE</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<nav id="nav">
+<a class="nav-link active" href="#overview" data-view="overview"><span>▦</span> Overview</a>
+<a class="nav-link" href="#customers" data-view="customers"><span>♙</span> Customers <b id="customer-count">0</b></a>
+<a class="nav-link" href="#pipeline" data-view="pipeline"><span>⌁</span> Sales pipeline</a>
+<a class="nav-link" href="#jobs" data-view="jobs"><span>▣</span> Jobs & schedule <b id="job-count">0</b></a>
+<a class="nav-link" href="#invoices" data-view="invoices"><span>＄</span> Estimates & invoices</a>
+<a class="nav-link" href="#reports" data-view="reports"><span>▥</span> Reports</a>
+</nav>
+<div class="side-bottom"><div class="demo-card"><i></i><div><strong>Demo workspace</strong><small>Saved on this device</small></div></div><a class="back-link" href="../../">← Back to portfolio</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span class="local-tag"><i></i> Local demo</span><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☾</button><button class="icon-btn" id="reset-btn" aria-label="Reset demo data" title="Reset demo data">↻</button><div class="avatar">CL</div></div></header>
+<div class="content">
+<div class="page-heading"><div><div class="eyebrow">SERVICE BUSINESS CRM</div><h1 id="page-title">Good morning, Cedric <span>✦</span></h1><p id="page-subtitle">Here's what's happening across your service business.</p></div><button class="primary-btn" id="global-add">＋ <span id="global-add-label">Add customer</span></button></div>
+<div class="notice" id="notice"><span>ⓘ</span><p><strong>Demo mode:</strong> ServiceFlow runs in your browser. Your changes are saved on this device and are not shared with other visitors.</p><button id="notice-close" aria-label="Dismiss notice">×</button></div>
+<section class="view active" id="view-overview">
+<div class="stats-grid">
+<article class="stat-card"><div class="stat-top">Total revenue <span class="stat-icon violet">＄</span></div><strong id="stat-revenue">—</strong><small>From paid invoices</small></article>
+<article class="stat-card"><div class="stat-top">Active customers <span class="stat-icon blue">♙</span></div><strong id="stat-customers">—</strong><small>Customers in your workspace</small></article>
+<article class="stat-card"><div class="stat-top">Open jobs <span class="stat-icon orange">▣</span></div><strong id="stat-jobs">—</strong><small>Scheduled or in progress</small></article>
+<article class="stat-card"><div class="stat-top">Pending invoices <span class="stat-icon green">＄</span></div><strong id="stat-pending">—</strong><small>Awaiting payment</small></article>
+</div>
+<div class="dashboard-grid">
+<section class="panel"><div class="panel-head"><div><h2>Revenue overview</h2><p>Paid invoices over the last 6 months</p></div><span class="live-tag">SAMPLE DATA</span></div><div class="chart" id="revenue-chart"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Job status</h2><p>Current workload breakdown</p></div></div><div class="status-breakdown" id="job-breakdown"></div></section>
+</div>
+<div class="dashboard-grid lower-grid">
+<section class="panel"><div class="panel-head"><div><h2>Upcoming jobs</h2><p>What's on the schedule</p></div><button class="text-btn" data-go="jobs">View schedule →</button></div><div id="upcoming-list" class="compact-list"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Latest changes in your workspace</p></div></div><div id="activity-list" class="compact-list"></div></section>
+</div>
+</section>
+<section class="view" id="view-customers">
+<div class="toolbar"><label class="search"><span>⌕</span><input id="customer-search" type="search" placeholder="Search name, email or company"></label><select id="customer-filter"><option value="all">All customers</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option></select><button class="primary-btn" data-add="customer">＋ Add customer</button></div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Customer directory</h2><p>Manage your customer relationships</p></div><span class="live-tag" id="customer-total">0 CUSTOMERS</span></div><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>CONTACT</th><th>TYPE</th><th>JOBS</th><th>SPENT</th><th></th></tr></thead><tbody id="customer-rows"></tbody></table></div><div class="empty" id="customer-empty" hidden>No customers found. Add a customer to get started.</div></section>
+</section>
+<section class="view" id="view-pipeline">
+<div class="pipeline-intro"><div><h2>Sales pipeline</h2><p>Track opportunities from first contact to won business.</p></div><button class="primary-btn" data-add="lead">＋ Add lead</button></div>
+<div class="pipeline" id="pipeline-board"></div>
+</section>
+<section class="view" id="view-jobs">
+<div class="toolbar"><label class="search"><span>⌕</span><input id="job-search" type="search" placeholder="Search job or customer"></label><select id="job-status-filter"><option value="all">All statuses</option><option>Scheduled</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select><button class="primary-btn" data-add="job">＋ Schedule job</button></div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Job schedule</h2><p>Track service appointments and work orders</p></div><span class="live-tag" id="job-total">0 JOBS</span></div><div class="table-wrap"><table><thead><tr><th>JOB</th><th>CUSTOMER</th><th>SERVICE DATE</th><th>ASSIGNEE</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="job-rows"></tbody></table></div><div class="empty" id="job-empty" hidden>No jobs match your filters.</div></section>
+</section>
+<section class="view" id="view-invoices">
+<div class="toolbar"><div class="tabs"><button class="tab active" data-invoice-filter="all">All</button><button class="tab" data-invoice-filter="Estimate">Estimates</button><button class="tab" data-invoice-filter="Invoice">Invoices</button></div><button class="primary-btn" data-add="invoice">＋ Create estimate</button></div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Estimates & invoices</h2><p>Create estimates and track customer payments</p></div><span class="live-tag" id="invoice-total">0 RECORDS</span></div><div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>CUSTOMER</th><th>ISSUED</th><th>DUE DATE</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="invoice-rows"></tbody></table></div><div class="empty" id="invoice-empty" hidden>No estimates or invoices found.</div></section>
+</section>
+<section class="view" id="view-reports">
+<div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top">Revenue collected <span class="stat-icon violet">＄</span></div><strong id="report-paid">—</strong><small>Total paid invoices</small></article><article class="stat-card"><div class="stat-top">Outstanding <span class="stat-icon orange">＄</span></div><strong id="report-outstanding">—</strong><small>Sent invoices awaiting payment</small></article><article class="stat-card"><div class="stat-top">Pipeline value <span class="stat-icon blue">⌁</span></div><strong id="report-pipeline">—</strong><small>Open sales opportunities</small></article><article class="stat-card"><div class="stat-top">Completed jobs <span class="stat-icon green">✓</span></div><strong id="report-completed">—</strong><small>All-time completed jobs</small></article></div>
+<div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>Revenue by month</h2><p>Based on paid demo invoices</p></div><button class="text-btn" id="export-report">Export CSV ↓</button></div><div class="chart" id="report-chart"></div></section><section class="panel"><div class="panel-head"><div><h2>Business snapshot</h2><p>Key operating totals</p></div></div><div class="snapshot" id="snapshot"></div></section></div>
+</section>
+<footer class="footer"><span>ServiceFlow · Service business CRM demo</span><span>Portfolio project · <a href="../../">Cedric John Lim</a></span></footer>
+</div>
+</main>
+</div>
+<div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow">SERVICEFLOW WORKSPACE</div><h2 id="modal-title">Add record</h2></div><button class="close-btn" id="modal-close" aria-label="Close">×</button></div><form id="record-form"><div class="form-grid" id="form-fields"></div><p class="form-error" id="form-error" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="modal-cancel">Cancel</button><button type="submit" class="primary-btn">Save record</button></div></form></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
