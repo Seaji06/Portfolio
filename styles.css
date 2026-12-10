@@ -1044,3 +1044,5 @@ h3 {
     animation: none;
   }
 }
+
+.theme-toggle{display:inline-flex;gap:8px;align-items:center;padding:8px 11px;border:1px solid var(--line-strong);border-radius:999px;color:var(--muted);font:500 12px var(--mono)}body[data-theme="light"]{--bg:#f5f6f2;--bg-soft:#ecefe8;--surface:#fff;--surface-2:#f7f8f4;--line:rgba(24,31,24,.10);--line-strong:rgba(24,31,24,.18);--text:#20251d;--muted:#626b5d;--faint:#879080;--accent:#647c21;--accent-dim:rgba(100,124,33,.12);--accent-ink:#fff;--warm:#8a6840;--danger:#b85e42;--shadow:0 24px 60px rgba(40,48,30,.10)}body[data-theme="light"] .site-header{background:rgba(245,246,242,.88)}body[data-theme="light"] .nav-links{background:rgba(255,255,255,.98)}@media(max-width:900px){.theme-toggle{width:100%;justify-content:center}}
