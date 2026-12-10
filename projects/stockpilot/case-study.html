@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StockPilot case study — a browser-based inventory management demo by Cedric John Lim.">
+  <title>StockPilot Case Study — Cedric John Lim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .case-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .case-nav a{color:var(--muted)}.case-nav a:hover{color:var(--accent)}
+    .case-hero{padding:76px 0 54px}.case-hero h1{font-size:clamp(2.5rem,7vw,5rem);max-width:850px;margin:16px 0}
+    .case-hero .lede{max-width:720px}.case-meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+    .case-meta span,.case-chip{border:1px solid var(--line-strong);border-radius:999px;padding:7px 12px;color:var(--muted);font:12px var(--mono)}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .case-section{padding:34px 0;border-top:1px solid var(--line)}
+    .case-section h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:16px}
+    .case-section p,.case-section li{color:var(--muted);max-width:75ch}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .case-card{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+    .case-card h3{margin-bottom:10px}.case-card p{margin:0}
+    .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-left:20px}
+    .callout{padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface)}
+    .callout strong{color:var(--text)}
+    .case-footer{padding:34px 0 54px;color:var(--faint);font-size:.9rem}
+    @media(max-width:700px){.case-grid,.feature-list{grid-template-columns:1fr}.case-hero{padding-top:48px}.case-nav{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="wrap case-nav">
+    <a href="../../">← Back to portfolio</a>
+    <button class="theme-toggle" id="case-theme-toggle" type="button" aria-label="Switch color theme">☼ <span>Theme</span></button>
+  </header>
+  <main class="wrap">
+    <section class="case-hero">
+      <p class="kicker">Portfolio project · Case study</p>
+      <h1>StockPilot — Inventory Management Demo</h1>
+      <p class="lede">A lightweight inventory workspace that helps a small team keep track of products, stock levels, and inventory movements — without requiring an account or a hosted backend.</p>
+      <div class="case-meta">
+        <span>Vanilla JavaScript</span><span>IndexedDB</span><span>Responsive UI</span><span>Local-first demo</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="./">Open live demo ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Seaji06/Portfolio/tree/main/projects/stockpilot" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">The goal</p>
+      <h2>Make everyday inventory tasks easy to follow.</h2>
+      <p>Inventory records can become difficult to manage when product details, stock changes, and reorder needs are scattered. StockPilot brings those everyday tasks into one simple dashboard: maintain a product catalog, record stock coming in or going out, and quickly identify items that need attention.</p>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">What I built</p>
+      <h2>One workspace for the inventory workflow.</h2>
+      <div class="case-grid">
+        <article class="case-card"><h3>Product management</h3><p>Create, edit, delete, search, and filter products by category or stock status.</p></article>
+        <article class="case-card"><h3>Stock movement history</h3><p>Record stock-in and stock-out adjustments with quantities, notes, and a dated activity history.</p></article>
+        <article class="case-card"><h3>Inventory overview</h3><p>See product counts, estimated inventory value, stock health, and low- or out-of-stock items.</p></article>
+        <article class="case-card"><h3>Reports and exports</h3><p>Review stock totals and reorder recommendations, then export inventory and movement data as CSV.</p></article>
+        <article class="case-card"><h3>Usability details</h3><p>Use search and filters, choose the number of product rows per page, and switch between light and dark themes.</p></article>
+        <article class="case-card"><h3>Demo reset</h3><p>Restore the sample catalog when you want to explore the app from a clean starting point.</p></article>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Technical approach</p>
+      <h2>Local-first storage, no server required.</h2>
+      <ul class="feature-list">
+        <li><strong>HTML</strong> structures the workspace, forms, tables, and navigation.</li>
+        <li><strong>CSS</strong> handles responsive layouts, components, and light/dark themes.</li>
+        <li><strong>Vanilla JavaScript</strong> manages application state, validation, filtering, pagination, and rendering.</li>
+        <li><strong>IndexedDB</strong> persists product and stock movement records in the visitor's browser.</li>
+        <li><strong>CSV export</strong> lets visitors download inventory information for further review.</li>
+        <li><strong>GitHub Pages</strong> hosts the static demo without a paid backend or database.</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Important demo note</p>
+      <div class="callout"><p><strong>Data stays in the browser.</strong> Each visitor has a separate local database on their own device. There is no account, shared database, or cross-device sync. Clearing browser site data removes the saved demo records. StockPilot is a portfolio demonstration, not a production inventory service.</p></div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Try it</p>
+      <h2>Explore the working demo.</h2>
+      <p>Add a product, adjust its stock, check the activity history, and review the reports. Your changes are saved locally in your browser.</p>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="./">Launch StockPilot ↗</a>
+        <a class="btn btn-ghost" href="../../#work">More projects</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap case-footer">© 2026 Cedric John Lim · StockPilot portfolio case study</footer>
+  <script>
+    (() => {
+      const button = document.getElementById("case-theme-toggle");
+      const apply = theme => {
+        document.body.dataset.theme = theme;
+        button.innerHTML = (theme === "light" ? "☾" : "☼") + " <span>" + (theme === "light" ? "Dark mode" : "Light mode") + "</span>";
+      };
+      apply(localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      button.addEventListener("click", () => {
+        const next = document.body.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("portfolio-theme", next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
