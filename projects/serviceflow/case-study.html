@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ServiceFlow case study: a browser-based CRM demo for service businesses, built with HTML, CSS, JavaScript, IndexedDB, and localStorage.">
+<meta name="theme-color" content="#111722">
+<title>ServiceFlow — Case Study | Cedric John Lim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111722;--panel:#192231;--line:#293548;--ink:#edf0f6;--muted:#a2adbd;--accent:#a9e66e;--accent-ink:#18230f;--soft:#202b3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "DM Sans",sans-serif}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}a{color:inherit}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font:800 15px Manrope,sans-serif;text-decoration:none}.back{color:var(--muted);text-decoration:none;font-size:13px}.hero{padding:76px 0 58px}.kicker{margin:0 0 13px;color:var(--accent);font:600 11px "DM Sans",sans-serif;letter-spacing:1.7px;text-transform:uppercase}.hero h1{max-width:820px;margin:0;font:800 clamp(36px,6vw,62px)/1.08 Manrope,sans-serif;letter-spacing:-2.5px}.lede{max-width:760px;color:var(--muted);font-size:18px;margin:22px 0}.chips,.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.chip{border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:var(--muted);font-size:11px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:700;font-size:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.section{padding:42px 0;border-top:1px solid var(--line)}.section h2{margin:0 0 14px;font:700 clamp(24px,4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.8px}.section>p:not(.kicker){max-width:820px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px}.card h3{font:700 15px Manrope;margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:13px}.list{padding-left:20px;color:var(--muted)}.list li{padding:5px 0}.note{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 20px;border-radius:10px;color:var(--muted)}.note strong{color:var(--ink)}footer{padding:30px 0 45px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}@media(max-width:650px){.hero{padding:54px 0 42px}.grid{grid-template-columns:1fr}.lede{font-size:16px}.hero h1{letter-spacing:-1.5px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="../../">CEDRIC JOHN LIM</a><a class="back" href="../../">← Back to portfolio</a></div></header>
+<main class="wrap">
+<section class="hero">
+<p class="kicker">Portfolio project · Case study</p>
+<h1>ServiceFlow — Service Business CRM</h1>
+<p class="lede">A browser-based CRM demo that brings customer records, sales opportunities, job scheduling, estimates, invoices, and business reporting into one workspace for small service businesses.</p>
+<div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JavaScript</span><span class="chip">IndexedDB</span><span class="chip">localStorage</span><span class="chip">SheetJS</span></div>
+<div class="actions"><a class="btn primary" href="./">Open live demo ↗</a><a class="btn" href="https://github.com/Seaji06/Portfolio/tree/main/projects/serviceflow" target="_blank" rel="noopener noreferrer">View source code ↗</a></div>
+</section>
+<section class="section">
+<p class="kicker">The goal</p><h2>Keep everyday service operations in one place.</h2>
+<p>Small service teams need to keep track of customers, potential work, scheduled jobs, and payments. When those records are spread across separate tools or manual notes, it becomes harder to see what needs attention. ServiceFlow brings these workflows together in a single demo workspace.</p>
+</section>
+<section class="section">
+<p class="kicker">What I built</p><h2>A connected workspace for customer and job management.</h2>
+<div class="grid">
+<article class="card"><h3>Customer directory</h3><p>Create, edit, search, filter, and remove customer records, including residential and commercial customer types.</p></article>
+<article class="card"><h3>Sales pipeline</h3><p>Track sales opportunities through pipeline stages and keep their potential values visible.</p></article>
+<article class="card"><h3>Jobs and schedule</h3><p>Schedule service jobs with an assigned team member, date, amount, and status so work can be followed through.</p></article>
+<article class="card"><h3>Estimates and invoices</h3><p>Create estimate and invoice records, update their statuses, and mark invoices as paid in the demo workflow.</p></article>
+<article class="card"><h3>Reports and exports</h3><p>Review business summaries and export selected data categories as CSV, JSON, or Excel workbooks.</p></article>
+<article class="card"><h3>Workspace experience</h3><p>Use the responsive interface, switch between light and dark themes, and restore sample data to explore the app again.</p></article>
+</div>
+</section>
+<section class="section">
+<p class="kicker">Technical approach</p><h2>A client-side application with local persistence.</h2>
+<ul class="list">
+<li><strong>HTML</strong> provides the structure for the workspace, navigation, forms, tables, and dialogs.</li>
+<li><strong>CSS</strong> handles the responsive layout, interface components, and light/dark themes.</li>
+<li><strong>Vanilla JavaScript</strong> manages application data, user interactions, record workflows, filtering, and dashboard updates.</li>
+<li><strong>IndexedDB</strong> stores workspace records in the browser, with <strong>localStorage</strong> as a fallback.</li>
+<li><strong>SheetJS</strong> supports Excel workbook exports; CSV and JSON exports are also available.</li>
+</ul>
+</section>
+<section class="section">
+<p class="kicker">Scope and limitations</p><h2>What this demo does — and does not — do.</h2>
+<div class="note"><strong>Local demo only.</strong> Each visitor has a separate workspace saved in their own browser and on that device. There is no login, shared database, server-side storage, or cross-device synchronization. The demo does not process real payments, send invoices, or dispatch technicians. Clearing browser data can remove saved records.</div>
+<p>This keeps the project easy to explore as a static portfolio demo, while making its production boundaries clear.</p>
+</section>
+<section class="section">
+<p class="kicker">Explore</p><h2>Try the ServiceFlow workflow.</h2>
+<p>Open the demo to add a customer, move a lead through the sales pipeline, schedule a job, create an estimate or invoice, and review the reports. Changes are saved locally in your browser.</p>
+<div class="actions"><a class="btn primary" href="./">Launch ServiceFlow ↗</a><a class="btn" href="../../#work">View more projects</a></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Cedric John Lim · ServiceFlow portfolio case study</div></footer>
+</body>
+</html>
