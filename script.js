@@ -5,6 +5,10 @@
   const navLinks = document.getElementById("nav-links");
 
   document.documentElement.classList.add("js-enabled");
+  const themeButton=document.getElementById("theme-toggle");
+  const applyTheme=(theme)=>{document.body.dataset.theme=theme;if(themeButton){const light=theme==="light";themeButton.querySelector(".theme-icon").textContent=light?"☾":"☼";themeButton.querySelector(".theme-label").textContent=light?"Dark mode":"Light mode";themeButton.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");}};
+  applyTheme(localStorage.getItem("portfolio-theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+  themeButton?.addEventListener("click",()=>{const next=document.body.dataset.theme==="light"?"dark":"light";localStorage.setItem("portfolio-theme",next);applyTheme(next);});
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
