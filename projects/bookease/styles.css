@@ -21,3 +21,7 @@ body[data-theme=dark]{--bg:#111827;--surface:#1b2636;--ink:#edf1f7;--muted:#9aa8
 
 /* Inline phone field validation */
 .field-error{display:block;color:#cf5963;font-size:10px;font-weight:600;line-height:1.4}.field input[aria-invalid="true"]{border-color:#cf5963;outline-color:#cf5963}
+
+/* International phone country selector */
+.phone-control{display:grid;grid-template-columns:minmax(112px,.38fr) minmax(0,1fr);gap:8px}.phone-control select,.phone-control input{width:100%;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:10px;font-size:11px}.phone-control input[aria-invalid="true"]{border-color:#cf5963;outline-color:#cf5963}.phone-control select:focus,.phone-control input:focus{outline:2px solid #6958df55;outline-offset:1px}.field-error{display:block;color:#cf5963;font-size:10px;font-weight:600;line-height:1.4}.field-error[hidden]{display:none}
+@media(max-width:440px){.phone-control{grid-template-columns:112px minmax(0,1fr)}}
