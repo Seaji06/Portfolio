@@ -39,3 +39,12 @@ Then open `http://localhost:4173`.
 - Google Fonts (Outfit, IBM Plex Mono)
 
 No build step. Deploy by pushing `main`.
+
+
+## Demo data conventions
+
+- Use clearly fictional sample records in every demo. Never include real client or personal contact details.
+- Store and display customer phone numbers in international format: country calling code plus a readable national number (for example, `+63 939-324-7387` or `+1 424-434-4344`).
+- For customer forms, use a country dropdown and validate the national number for the selected country. Do not use a free-text phone field.
+- Apply the same phone input, formatting, and validation behavior to every current and future demo that collects a phone number.
+- Seed data must follow the same international format as user-entered data.
