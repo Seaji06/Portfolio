@@ -1,11 +1,51 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="BookEase appointment scheduling demo"><title>BookEase — Appointment Manager</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body><div class="app"><aside class="sidebar" id="sidebar"><a class="brand" href="./"><span class="brand-icon">B</span><span>bookease<small>APPOINTMENT DESK</small></span></a><p class="nav-label">MENU</p><nav><button class="nav active" data-view="overview">▦ Overview</button><button class="nav" data-view="appointments">▣ Appointments <b id="nav-count">0</b></button><button class="nav" data-view="customers">♙ Customers</button><button class="nav" data-view="services">✦ Services</button><button class="nav" data-view="team">♧ Team</button></nav><div class="side-bottom"><div class="demo-card"><i></i><div><strong>Demo workspace</strong><small>Saved on this device</small></div></div><a class="back-link" href="../../">← Back to portfolio</a></div></aside>
-<main class="main"><header class="topbar"><button class="mobile-menu" id="menu" aria-label="Open navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><a href="../../" class="portfolio-return">← Portfolio</a><span class="local-tag"><i></i> Local demo</span><button class="icon-btn" id="theme-toggle" title="Switch theme" aria-label="Switch theme">☾</button><button class="icon-btn" id="reset" title="Reset demo data" aria-label="Reset demo data">↻</button><div class="avatar">CL</div></div></header>
-<section class="view active" id="view-overview"><div class="welcome"><div class="welcome-actions"><button class="primary" data-add="appointment">＋ New appointment</button></div><div><span class="eyebrow">YOUR BUSINESS AT A GLANCE</span><h2>Make every appointment count.</h2><p>Keep your schedule organized and your customers coming back.</p></div><div class="today-chip" id="today-label"></div></div><div class="stats" id="stats"></div><div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>Upcoming appointments</h3><p>Your next scheduled bookings</p></div><button class="link-btn" data-go="appointments">View schedule →</button></div><div id="upcoming"></div></article><article class="panel"><div class="panel-head"><div><h3>Popular services</h3><p>Bookings by service</p></div></div><div id="popular"></div></article></div></section>
-<section class="view" id="view-appointments"><div class="toolbar"><button class="primary" data-add="appointment">＋ New appointment</button><input id="search-appointments" placeholder="Search customer or service…"><select id="filter-status"><option value="">All statuses</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select><input type="date" id="filter-date"></div><div class="panel table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date & time</th><th>Staff</th><th>Status</th><th></th></tr></thead><tbody id="appointment-rows"></tbody></table></div></section>
-<section class="view" id="view-customers"><div class="toolbar"><input id="search-customers" placeholder="Search customers…"><button class="primary" data-add="customer">＋ Add customer</button></div><div class="cards" id="customer-cards"></div></section>
-<section class="view" id="view-services"><div class="toolbar"><p class="muted">Manage the services customers can book.</p><button class="primary" data-add="service">＋ Add service</button></div><div class="cards" id="service-cards"></div></section>
-<section class="view" id="view-team"><div class="toolbar"><p class="muted">Manage staff members and their specialties.</p><button class="primary" data-add="staff">＋ Add team member</button></div><div class="cards" id="team-cards"></div></section>
-</main></div>
-<div class="backdrop" id="backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header class="modal-head"><div><span class="eyebrow">BOOKEASE WORKSPACE</span><h2 id="modal-title">New record</h2></div><button class="close" id="close" aria-label="Close">×</button></header><form id="form"><div class="fields" id="fields"></div><p class="error" id="error" role="alert"></p><footer><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></footer></form></section></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BookEase appointment scheduling demo."><meta name="theme-color" content="#f5f7fb">
+<title>BookEase — Appointment Booking Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./"><span class="brand-mark">B</span><span>bookease<small>APPOINTMENT DESK</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<nav id="nav">
+<button class="nav nav-link active" data-view="overview"><span>▦</span> Overview</button>
+<button class="nav nav-link" data-view="appointments"><span>▣</span> Appointments <b id="nav-count">0</b></button>
+<button class="nav nav-link" data-view="customers"><span>♙</span> Customers</button>
+<button class="nav nav-link" data-view="services"><span>✦</span> Services</button>
+<button class="nav nav-link" data-view="team"><span>♧</span> Team</button>
+</nav>
+<div class="side-bottom"><div class="demo-card"><i></i><div><strong>Demo workspace</strong><small>Saved on this device</small></div></div><a class="back-link" href="../../">← Back to portfolio</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menu" aria-label="Open navigation">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><a href="../../" class="portfolio-return">← Portfolio</a><span class="local-tag"><i></i> Local demo</span><button class="icon-btn" id="theme-toggle" title="Switch theme" aria-label="Switch theme">☾</button><button class="icon-btn" id="reset" title="Reset demo data" aria-label="Reset demo data">↻</button><div class="avatar">CL</div></div></header>
+<div class="content">
+<div class="page-heading"><div><div class="eyebrow">APPOINTMENT MANAGEMENT</div><h1 id="heading">Overview <span>✦</span></h1><p>Manage your schedule, customers, services, and team.</p></div><button class="primary-btn" id="heading-add" data-add="appointment">＋ New appointment</button></div>
+<div class="notice" id="notice"><span>ⓘ</span><p><strong>Demo mode:</strong> BookEase runs in your browser. Changes are saved on this device and are not shared with other visitors.</p><button id="notice-close" aria-label="Dismiss notice">×</button></div>
+<section class="view active" id="view-overview">
+<div class="stats-grid" id="stats"></div>
+<div class="dashboard-grid">
+<section class="panel"><div class="panel-head"><div><h2>Upcoming appointments</h2><p>Your next scheduled bookings</p></div><button class="text-btn" data-go="appointments">View schedule →</button></div><div id="upcoming" class="appointment-list"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Popular services</h2><p>Most booked services in your workspace</p></div><span class="live-tag">SAMPLE DATA</span></div><div id="popular" class="service-list"></div></section>
+</div>
+</section>
+<section class="view" id="view-appointments">
+<div class="toolbar"><label class="search"><span>⌕</span><input id="search-appointments" type="search" placeholder="Search customer or service"></label><select id="filter-status"><option value="">All statuses</option><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select><input type="date" id="filter-date"><button class="primary-btn" data-add="appointment">＋ New appointment</button></div>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Appointment schedule</h2><p>Review and manage your bookings</p></div></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date & time</th><th>Staff</th><th>Status</th><th></th></tr></thead><tbody id="appointment-rows"></tbody></table></div></section>
+</section>
+<section class="view" id="view-customers"><div class="toolbar"><label class="search"><span>⌕</span><input id="search-customers" type="search" placeholder="Search customers"></label><button class="primary-btn" data-add="customer">＋ Add customer</button></div><section class="panel table-panel"><div class="panel-head"><div><h2>Customer directory</h2><p>Keep customer contact details organized</p></div></div><div class="cards" id="customer-cards"></div></section></section>
+<section class="view" id="view-services"><div class="toolbar"><div class="toolbar-copy"><h2>Service catalog</h2><p>Manage the services customers can book.</p></div><button class="primary-btn" data-add="service">＋ Add service</button></div><div class="cards" id="service-cards"></div></section>
+<section class="view" id="view-team"><div class="toolbar"><div class="toolbar-copy"><h2>Team directory</h2><p>Manage staff members and their specialties.</p></div><button class="primary-btn" data-add="staff">＋ Add team member</button></div><div class="cards" id="team-cards"></div></section>
+<footer class="footer"><span>BookEase · Appointment booking demo</span><span>Portfolio project · <a href="../../">Cedric John Lim</a></span></footer>
+</div>
+</main>
+</div>
+<div class="modal-backdrop" id="backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow">BOOKEASE WORKSPACE</div><h2 id="modal-title">New record</h2></div><button class="close-btn" id="close" aria-label="Close">×</button></div><form id="form"><div class="form-grid" id="fields"></div><p class="form-error" id="error" role="alert"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel">Cancel</button><button type="submit" class="primary-btn">Save record</button></div></form></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
