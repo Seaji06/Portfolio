@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BookEase case study — a browser-based appointment management demo by Cedric John Lim.">
+  <title>BookEase Case Study — Cedric John Lim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .case-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+    .case-nav a{color:var(--muted)}.case-nav a:hover{color:var(--accent)}
+    .case-hero{padding:76px 0 54px}.case-hero h1{font-size:clamp(2.5rem,7vw,5rem);max-width:850px;margin:16px 0}
+    .case-hero .lede{max-width:720px}.case-meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+    .case-meta span{border:1px solid var(--line-strong);border-radius:999px;padding:7px 12px;color:var(--muted);font:12px var(--mono)}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .case-section{padding:34px 0;border-top:1px solid var(--line)}
+    .case-section h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:16px}
+    .case-section p,.case-section li{color:var(--muted);max-width:75ch}
+    .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .case-card{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+    .case-card h3{margin-bottom:10px}.case-card p{margin:0}
+    .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-left:20px}
+    .callout{padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface)}
+    .callout strong{color:var(--text)}
+    .case-footer{padding:34px 0 54px;color:var(--faint);font-size:.9rem}
+    @media(max-width:700px){.case-grid,.feature-list{grid-template-columns:1fr}.case-hero{padding-top:48px}.case-nav{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="wrap case-nav">
+    <a href="../../">← Back to portfolio</a>
+    <button class="theme-toggle" id="case-theme-toggle" type="button" aria-label="Switch color theme">☼ <span>Theme</span></button>
+  </header>
+  <main class="wrap">
+    <section class="case-hero">
+      <p class="kicker">Portfolio project · Case study</p>
+      <h1>BookEase — Appointment Booking Demo</h1>
+      <p class="lede">A browser-based appointment management workspace for small service businesses. It brings bookings, customer records, service details, and team availability into one place.</p>
+      <div class="case-meta">
+        <span>HTML</span><span>CSS</span><span>Vanilla JavaScript</span><span>IndexedDB</span><span>localStorage</span><span>Responsive UI</span>
+      </div>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="./">Open live demo ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Seaji06/Portfolio/tree/main/projects/bookease" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">The goal</p>
+      <h2>Make daily appointment management easier to follow.</h2>
+      <p>Small service businesses need a clear view of their schedule, customers, services, and staff. BookEase brings those records together in a single workspace so appointments can be created, reviewed, and updated without switching between separate lists.</p>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">What I built</p>
+      <h2>One workspace for the appointment workflow.</h2>
+      <div class="case-grid">
+        <article class="case-card"><h3>Appointment management</h3><p>Create, edit, cancel, and track appointments by customer, service, team member, date, time, and status.</p></article>
+        <article class="case-card"><h3>Staff availability checks</h3><p>Prevent a team member from being assigned to two active appointments at the same date and time.</p></article>
+        <article class="case-card"><h3>Customer directory</h3><p>Maintain customer contact records, search the directory, and use country-aware phone number entry.</p></article>
+        <article class="case-card"><h3>Service catalog</h3><p>Manage service categories, durations, and prices so the booking workspace has current service details.</p></article>
+        <article class="case-card"><h3>Team directory</h3><p>Maintain team member details, roles, and specialties used when assigning appointments.</p></article>
+        <article class="case-card"><h3>Dashboard and controls</h3><p>Review today's and upcoming bookings, customer totals, and booking value; use search, filters, theme switching, and sample-data reset.</p></article>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Technical approach</p>
+      <h2>A client-side application with local persistence.</h2>
+      <ul class="feature-list">
+        <li><strong>HTML</strong> structures the dashboard, navigation, forms, tables, and dialogs.</li>
+        <li><strong>CSS</strong> handles responsive layouts, interface components, and light/dark themes.</li>
+        <li><strong>Vanilla JavaScript</strong> manages records, validation, search, filters, scheduling checks, and dashboard updates.</li>
+        <li><strong>IndexedDB</strong> stores workspace data in the browser, with <strong>localStorage</strong> as a fallback.</li>
+        <li><strong>Country-aware phone fields</strong> provide international calling-code selection and basic length validation for supported countries.</li>
+        <li><strong>GitHub Pages</strong> hosts the static demo without a hosted application backend.</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Scope and limitations</p>
+      <div class="callout"><p><strong>Local demo only.</strong> Each visitor has a separate workspace saved in their own browser and on that device. There is no login, shared database, server-side booking, email/SMS notification, or cross-device synchronization. Clearing browser data can remove saved records. The demo is a portfolio demonstration, not a production booking service.</p></div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Try it</p>
+      <h2>Explore the BookEase workflow.</h2>
+      <p>Add a customer, configure a service and team member, then create an appointment and review the schedule. Changes are saved locally in your browser.</p>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="./">Launch BookEase ↗</a>
+        <a class="btn btn-ghost" href="../../#work">More projects</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap case-footer">© 2026 Cedric John Lim · BookEase portfolio case study</footer>
+  <script>
+    (() => {
+      const button = document.getElementById("case-theme-toggle");
+      const apply = theme => {
+        document.body.dataset.theme = theme;
+        button.innerHTML = (theme === "light" ? "☾" : "☼") + " <span>" + (theme === "light" ? "Dark mode" : "Light mode") + "</span>";
+      };
+      apply(localStorage.getItem("portfolio-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      button.addEventListener("click", () => {
+        const next = document.body.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("portfolio-theme", next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
