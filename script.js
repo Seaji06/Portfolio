@@ -64,6 +64,25 @@
     updateWorkCarousel();
   }
 
+  const inquiryForm = document.getElementById("project-inquiry-form");
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!inquiryForm.reportValidity()) return;
+      const values = new FormData(inquiryForm);
+      const subject = encodeURIComponent("Project inquiry: " + values.get("project"));
+      const body = encodeURIComponent(
+        "Name: " + values.get("name") + "\nEmail: " + values.get("email") +
+        "\nProject type: " + values.get("project") +
+        "\nEstimated budget: " + (values.get("budget") || "Not specified") +
+        "\n\nProject details:\n" + values.get("message")
+      );
+      const status = document.getElementById("inquiry-status");
+      if (status) status.textContent = "Your email app should open with the inquiry ready. Please send it there to complete your message.";
+      window.location.href = "mailto:limcedricjohn@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const id = anchor.getAttribute("href");

@@ -1173,3 +1173,25 @@ body[data-theme="light"]{--bg:#f7f8fb;--bg-soft:#eef2f8;--surface:#fff;--surface
 .work-carousel-track>[hidden]{display:none!important}
 @media(max-width:600px){.work-filters{gap:7px}.work-filter{padding:8px 12px;font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.work-filter{transition:none}}
+
+
+/* Project inquiry contact section */
+.contact-box{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact-intro .lede{max-width:440px}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:26px}
+.contact-links a{font-size:.9rem;font-weight:600;color:var(--accent);text-decoration:none}
+.contact-links a:hover{text-decoration:underline}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.form-row{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-row-full{grid-column:1/-1}
+.form-row label{font-size:.86rem;font-weight:600;color:var(--text)}
+.form-row label span{font-weight:400;color:var(--faint)}
+.form-row input,.form-row select,.form-row textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.92rem}
+.form-row textarea{min-height:112px;resize:vertical}
+.form-row input::placeholder,.form-row textarea::placeholder{color:var(--faint)}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.form-submit-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.form-submit-row p{margin:0;max-width:260px;color:var(--faint);font-size:.78rem;line-height:1.5}
+.form-status{grid-column:1/-1;margin:0;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.contact-box{grid-template-columns:1fr}.contact-form{padding:18px}}
+@media(max-width:520px){.contact-form{grid-template-columns:1fr}.form-row-full,.form-submit-row,.form-status{grid-column:auto}.form-submit-row{align-items:flex-start;flex-direction:column}}
