@@ -43,7 +43,10 @@
       button.addEventListener("click", () => {
         const filter = button.dataset.filter;
         workCards.forEach((card) => {
-          card.hidden = filter !== "all" && card.dataset.category !== filter;
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.hidden = !matches;
+          card.style.display = matches ? "" : "none";
+          card.setAttribute("aria-hidden", String(!matches));
         });
         filterButtons.forEach((item) => {
           const active = item === button;
