@@ -221,7 +221,16 @@
                     <h2>A closer look at what I build.</h2>
                     <p class="lede">A mix of web applications, automation, and Python tools — each shaped around a specific requirement.</p>
                 </div>
-                <div class="selected-grid">
+                <div class="work-carousel" aria-label="Selected projects">
+                    <div class="work-carousel-controls">
+                        <span class="work-carousel-count" id="work-carousel-count">01 / 07</span>
+                        <div class="work-carousel-arrows">
+                            <button class="work-arrow" id="work-prev" type="button" aria-label="Previous projects" disabled>‹</button>
+                            <button class="work-arrow" id="work-next" type="button" aria-label="Next projects">›</button>
+                        </div>
+                    </div>
+                    <div class="work-carousel-viewport" id="work-carousel-viewport">
+                        <div class="selected-grid work-carousel-track" id="work-carousel-track">
                     <article class="card project-card project-experience reveal">
                         <p class="project-label">SaaS platform · Full-stack contribution</p>
                         <h3>Service Business CRM</h3>
@@ -364,6 +373,8 @@
                             <span class="chip">sounddevice</span>
                         </div>
                     </article>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

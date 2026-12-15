@@ -10,6 +10,36 @@
   applyTheme("light");
 
 
+  const workViewport = document.getElementById("work-carousel-viewport");
+  const workTrack = document.getElementById("work-carousel-track");
+  const workPrev = document.getElementById("work-prev");
+  const workNext = document.getElementById("work-next");
+  const workCount = document.getElementById("work-carousel-count");
+
+  if (workViewport && workTrack && workPrev && workNext && workCount) {
+    const workCards = [...workTrack.children];
+    const updateWorkCarousel = () => {
+      const firstCard = workCards[0];
+      const gap = parseFloat(getComputedStyle(workTrack).gap) || 0;
+      const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 1;
+      const current = Math.min(workCards.length, Math.max(1, Math.round(workViewport.scrollLeft / step) + 1));
+      workCount.textContent = String(current).padStart(2, "0") + " / " + String(workCards.length).padStart(2, "0");
+      workPrev.disabled = workViewport.scrollLeft <= 2;
+      workNext.disabled = workViewport.scrollLeft + workViewport.clientWidth >= workViewport.scrollWidth - 2;
+    };
+    const moveWorkCarousel = (direction) => {
+      const firstCard = workCards[0];
+      const gap = parseFloat(getComputedStyle(workTrack).gap) || 0;
+      const step = firstCard ? firstCard.getBoundingClientRect().width + gap : workViewport.clientWidth;
+      workViewport.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    workPrev.addEventListener("click", () => moveWorkCarousel(-1));
+    workNext.addEventListener("click", () => moveWorkCarousel(1));
+    workViewport.addEventListener("scroll", updateWorkCarousel, { passive: true });
+    window.addEventListener("resize", updateWorkCarousel);
+    updateWorkCarousel();
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
       const id = anchor.getAttribute("href");
