@@ -18,21 +18,45 @@
 
   if (workViewport && workTrack && workPrev && workNext && workCount) {
     const workCards = [...workTrack.children];
+    const filterButtons = [...document.querySelectorAll(".work-filter")];
+    let visibleCards = workCards;
+    const getVisibleCards = () => workCards.filter((card) => !card.hidden);
     const updateWorkCarousel = () => {
-      const firstCard = workCards[0];
+      visibleCards = getVisibleCards();
+      const firstCard = visibleCards[0];
       const gap = parseFloat(getComputedStyle(workTrack).gap) || 0;
       const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 1;
-      const current = Math.min(workCards.length, Math.max(1, Math.round(workViewport.scrollLeft / step) + 1));
-      workCount.textContent = String(current).padStart(2, "0") + " / " + String(workCards.length).padStart(2, "0");
-      workPrev.disabled = workViewport.scrollLeft <= 2;
-      workNext.disabled = workViewport.scrollLeft + workViewport.clientWidth >= workViewport.scrollWidth - 2;
+      const current = visibleCards.length
+        ? Math.min(visibleCards.length, Math.max(1, Math.round(workViewport.scrollLeft / step) + 1))
+        : 0;
+      workCount.textContent = String(current).padStart(2, "0") + " / " + String(visibleCards.length).padStart(2, "0");
+      workPrev.disabled = !visibleCards.length || workViewport.scrollLeft <= 2;
+      workNext.disabled = !visibleCards.length || workViewport.scrollLeft + workViewport.clientWidth >= workViewport.scrollWidth - 2;
     };
     const moveWorkCarousel = (direction) => {
-      const firstCard = workCards[0];
+      const firstCard = visibleCards[0];
       const gap = parseFloat(getComputedStyle(workTrack).gap) || 0;
       const step = firstCard ? firstCard.getBoundingClientRect().width + gap : workViewport.clientWidth;
       workViewport.scrollBy({ left: direction * step, behavior: reduceMotion ? "auto" : "smooth" });
     };
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        workCards.forEach((card) => {
+          const matches = filter === "all" || card.dataset.category === filter;
+          card.hidden = !matches;
+          card.style.display = matches ? "" : "none";
+          card.setAttribute("aria-hidden", String(!matches));
+        });
+        filterButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        workViewport.scrollTo({ left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        requestAnimationFrame(updateWorkCarousel);
+      });
+    });
     workPrev.addEventListener("click", () => moveWorkCarousel(-1));
     workNext.addEventListener("click", () => moveWorkCarousel(1));
     workViewport.addEventListener("scroll", updateWorkCarousel, { passive: true });
