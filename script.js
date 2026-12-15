@@ -66,20 +66,52 @@
 
   const inquiryForm = document.getElementById("project-inquiry-form");
   if (inquiryForm) {
-    inquiryForm.addEventListener("submit", (event) => {
+    const submitButton = document.getElementById("inquiry-submit");
+    const status = document.getElementById("inquiry-status");
+    const accessKeyField = inquiryForm.querySelector('input[name="access_key"]');
+
+    inquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!inquiryForm.reportValidity()) return;
-      const values = new FormData(inquiryForm);
-      const subject = encodeURIComponent("Project inquiry: " + values.get("project"));
-      const body = encodeURIComponent(
-        "Name: " + values.get("name") + "\nEmail: " + values.get("email") +
-        "\nProject type: " + values.get("project") +
-        "\nEstimated budget: " + (values.get("budget") || "Not specified") +
-        "\n\nProject details:\n" + values.get("message")
-      );
-      const status = document.getElementById("inquiry-status");
-      if (status) status.textContent = "Your email app should open with the inquiry ready. Please send it there to complete your message.";
-      window.location.href = "mailto:limcedricjohn@gmail.com?subject=" + subject + "&body=" + body;
+
+      if (!accessKeyField || !accessKeyField.value || accessKeyField.value === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        if (status) status.textContent = "The contact form is not configured yet. Please check back soon.";
+        return;
+      }
+
+      const originalButtonText = submitButton ? submitButton.textContent : "";
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+      }
+      if (status) status.textContent = "Sending your inquiry securely...";
+
+      try {
+        const formData = new FormData(inquiryForm);
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(Object.fromEntries(formData))
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || result.body?.message || "We couldn't send your inquiry. Please try again.");
+        }
+
+        inquiryForm.reset();
+        if (status) status.textContent = "Thanks! Your inquiry was sent successfully. I'll get back to you soon.";
+      } catch (error) {
+        if (status) status.textContent = error.message || "Something went wrong. Please try again or email me directly.";
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
     });
   }
 
