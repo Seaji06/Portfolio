@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LeadFlow is an interactive lead intake workflow prototype by Cedric John Lim.">
+<title>LeadFlow — Lead Intake Workflow | Cedric John Lim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#64748b;--line:#e3e9f2;--blue:#315fce;--bg:#f6f8fc;--green:#21845e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px 'DM Sans',sans-serif}a{color:inherit}.shell{max-width:1100px;margin:auto;padding:28px 22px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:44px}.brand{font-weight:700;text-decoration:none}.back{color:var(--blue);font-size:14px;text-decoration:none}.intro{max-width:720px;margin-bottom:28px}.eyebrow,.mono{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:#6680b0}.intro h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.055em;line-height:1.03;margin:12px 0}.intro p{color:var(--muted);line-height:1.7;font-size:17px}.notice{padding:14px 16px;background:#fff8e8;border:1px solid #f0dfb4;border-radius:12px;color:#785b20;font-size:13px;line-height:1.55;margin:22px 0 28px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(31,52,88,.04)}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 20px}label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d8e0ec;border-radius:10px;background:#fff;color:var(--ink);font:14px 'DM Sans',sans-serif}textarea{min-height:145px;resize:vertical;line-height:1.55}.btn{border:0;border-radius:10px;padding:12px 17px;background:var(--blue);color:white;font:600 14px 'DM Sans',sans-serif;cursor:pointer;margin-top:16px}.btn.secondary{background:#edf2fb;color:#31558d}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a9c0f2;outline-offset:2px}.steps{display:grid;gap:10px;margin-top:16px}.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px}.num{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:#edf2fb;color:var(--blue);font:500 12px 'IBM Plex Mono',monospace}.step strong{display:block;font-size:13px;margin:1px 0 4px}.step span{display:block;color:var(--muted);font-size:12px;line-height:1.45}.result{display:none;margin-top:18px}.result.show{display:block}.pill{display:inline-block;border-radius:999px;padding:5px 9px;background:#e9f6ef;color:var(--green);font-size:11px;font-weight:700}.result-box{margin-top:12px;padding:14px;background:#f7f9fc;border:1px solid var(--line);border-radius:11px}.result-box h3{font-size:12px;margin:0 0 7px}.result-box p{font-size:13px;color:#52627a;line-height:1.55;margin:0;white-space:pre-wrap}.footer{margin-top:22px;color:#8290a4;font-size:12px;line-height:1.6}@media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:32px}.panel{padding:18px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><a class="brand" href="../../">Cedric John Lim</a><a class="back" href="../../#work">← Back to portfolio</a></header>
+<section class="intro"><div class="eyebrow">Workflow automation · Interactive prototype</div><h1>LeadFlow</h1><p>Turn an incoming customer inquiry into an organized lead, a priority, and a ready-to-review reply — without manually sorting every message.</p></section>
+<div class="notice"><strong>Prototype disclosure:</strong> This demo uses local keyword-based rules to illustrate the workflow. It does not call an AI model, send emails, or connect to a live CRM. The AI and integration steps are shown as an implementation path, not as completed integrations.</div>
+<div class="layout">
+<section class="panel"><h2>Try a sample inquiry</h2><p class="sub">Paste a customer message or load the example, then run it through the workflow.</p>
+<label for="name">Customer name</label><input id="name" value="Jordan Lee" autocomplete="name">
+<label for="email">Email address</label><input id="email" type="email" value="jordan@example.com" autocomplete="email">
+<label for="message">Customer inquiry</label><textarea id="message">Hi, I manage a small cleaning company and need a website with an online booking form. Could you share your pricing and how soon you could start?</textarea>
+<button class="btn" id="run" type="button">Run lead workflow →</button> <button class="btn secondary" id="reset" type="button">Reset example</button>
+<div class="result" id="result" aria-live="polite"><div class="pill">Workflow completed · Local demo</div><div class="result-box"><h3>CLASSIFICATION</h3><p id="classification"></p></div><div class="result-box"><h3>EXTRACTED LEAD</h3><p id="lead"></p></div><div class="result-box"><h3>REPLY DRAFT</h3><p id="reply"></p></div></div>
+</section>
+<aside class="panel"><h2>How the workflow is designed</h2><p class="sub">A practical automation pipeline, from intake to a human-reviewed follow-up.</p>
+<div class="steps">
+<div class="step"><div class="num">01</div><div><strong>Capture inquiry</strong><span>Receive a form submission, email, or website chat message.</span></div></div>
+<div class="step"><div class="num">02</div><div><strong>Extract details</strong><span>Identify the customer, contact information, service requested, and key requirements.</span></div></div>
+<div class="step"><div class="num">03</div><div><strong>Classify &amp; prioritize</strong><span>Determine the inquiry type and urgency, then assign a follow-up priority.</span></div></div>
+<div class="step"><div class="num">04</div><div><strong>Prepare response</strong><span>Draft a relevant reply for a person to review before sending.</span></div></div>
+<div class="step"><div class="num">05</div><div><strong>Save to CRM</strong><span>Create a lead record and keep the inquiry ready for follow-up.</span></div></div>
+</div>
+<p class="footer">Suggested production stack: FastAPI or Node.js · LLM API · n8n · Supabase · email provider. Human approval stays in the loop before customer communication.</p>
+</aside></div>
+<p class="footer">Built by Cedric John Lim · Personal portfolio prototype · Sample data only</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const example={name:"Jordan Lee",email:"jordan@example.com",message:"Hi, I manage a small cleaning company and need a website with an online booking form. Could you share your pricing and how soon you could start?"};
+function classify(message){const m=message.toLowerCase();const categories=[["Website / web development",["website","web site","landing page","web app","booking form"]],["Automation",["automation","automate","workflow","repetitive"]],["CRM / business system",["crm","customer management","dashboard","inventory"]],["General inquiry",[]]];const match=categories.find(([name,words])=>words.some(word=>m.includes(word)));const urgent=/urgent|asap|today|tomorrow|this week/.test(m);const budget=/price|pricing|cost|quote|budget/.test(m);return{category:match?match[0]:"General inquiry",priority:urgent?"High":budget?"Medium":"Normal",service:match&&match[0]!=="General inquiry"?match[0]:"Needs review"}}
+$("run").addEventListener("click",()=>{const name=$("name").value.trim();const email=$("email").value.trim();const message=$("message").value.trim();if(!name||!email||!message){alert("Please complete the name, email, and inquiry fields.");return}if(!$("email").checkValidity()){alert("Please enter a valid email address.");$("email").focus();return}const result=classify(message);$("classification").textContent="Category: "+result.category+"\nPriority: "+result.priority+"\nSuggested service: "+result.service;$("lead").textContent="Name: "+name+"\nEmail: "+email+"\nOriginal inquiry: "+message;$("reply").textContent="Hi "+name.split(" ")[0]+",\n\nThanks for reaching out. I'd be happy to learn more about your "+result.service.toLowerCase()+" needs. I can review the requirements and share a suitable approach, estimated timeline, and pricing.\n\nCould you tell me a little more about the features you need and your preferred launch date?\n\nBest,\nCedric";$("result").classList.add("show")});
+$("reset").addEventListener("click",()=>{Object.entries(example).forEach(([key,value])=>$(key).value=value);$("result").classList.remove("show")});
+</script>
+</body></html>
