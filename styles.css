@@ -1195,3 +1195,9 @@ body[data-theme="light"]{--bg:#f7f8fb;--bg-soft:#eef2f8;--surface:#fff;--surface
 .form-status{grid-column:1/-1;margin:0;color:var(--muted);font-size:.85rem}
 @media(max-width:800px){.contact-box{grid-template-columns:1fr}.contact-form{padding:18px}}
 @media(max-width:520px){.contact-form{grid-template-columns:1fr}.form-row-full,.form-submit-row,.form-status{grid-column:auto}.form-submit-row{align-items:flex-start;flex-direction:column}}
+
+
+/* Contact form submission states */
+#inquiry-submit:disabled{opacity:.7;cursor:wait;transform:none}
+.form-status:empty{display:none}
+.form-status[role="status"]{min-height:1.4em}
