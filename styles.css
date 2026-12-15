@@ -1131,3 +1131,17 @@ body[data-theme="light"]{--bg:#f7f8fb;--bg-soft:#eef2f8;--surface:#fff;--surface
 #build .service-outcome{display:block;margin-top:auto;padding-top:18px;font-size:.72rem;line-height:1.45;font-weight:600;color:var(--accent)}
 @media(max-width:1000px){#build .build-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#build .build-grid{grid-template-columns:1fr}#build .build-card{min-height:0;padding:18px}#build .build-index{margin-bottom:12px}#build .service-outcome{padding-top:12px}}
+
+
+/* Scan-friendly project case studies */
+.selected-grid{align-items:stretch}
+.project-card{height:100%}
+.project-highlights{display:grid;gap:8px;margin:16px 22px 0;padding:0 0 0 18px;color:#5f6d82;font-size:.9rem;line-height:1.5}
+.project-highlights li::marker{color:#5275b7}
+.project-card>.chips{margin-top:16px}
+.project-card>.cta-row{gap:9px}
+.project-card>.cta-row .btn{font-size:.84rem;padding-inline:14px}
+.project-experience{display:flex;flex-direction:column}
+.project-experience .project-highlights{margin-left:0;margin-right:0}
+.project-demo-note{margin:20px 0 0;padding:13px 16px;border:1px solid #e3e9f2;border-radius:12px;background:#f7f9fc;color:#66758a;font-size:.86rem;line-height:1.55}
+@media(max-width:600px){.project-highlights{margin-left:18px;margin-right:18px}.project-card>.cta-row .btn{flex:1 1 auto}}
