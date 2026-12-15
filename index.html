@@ -221,6 +221,12 @@
                     <h2>A closer look at what I build.</h2>
                     <p class="lede">A mix of web applications, automation, and Python tools — each shaped around a specific requirement.</p>
                 </div>
+                <div class="work-filters" role="group" aria-label="Filter projects">
+                    <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All work</button>
+                    <button class="work-filter" type="button" data-filter="web-apps" aria-pressed="false">Web apps</button>
+                    <button class="work-filter" type="button" data-filter="automation" aria-pressed="false">Automation</button>
+                    <button class="work-filter" type="button" data-filter="python-tools" aria-pressed="false">Python tools</button>
+                </div>
                 <div class="work-carousel" aria-label="Selected projects">
                     <div class="work-carousel-controls">
                         <span class="work-carousel-count" id="work-carousel-count">01 / 08</span>
@@ -231,7 +237,7 @@
                     </div>
                     <div class="work-carousel-viewport" id="work-carousel-viewport">
                         <div class="selected-grid work-carousel-track" id="work-carousel-track">
-                    <article class="card project-card project-experience reveal">
+                    <article class="card project-card project-experience reveal" data-category="web-apps">
                         <p class="project-label">SaaS platform · Full-stack contribution</p>
                         <h3>Service Business CRM</h3>
                         <p>
@@ -251,7 +257,7 @@
                             <span class="chip">Supabase</span>
                         </div>
                     </article>
-                    <article class="card project-card reveal" id="stockpilot">
+                    <article class="card project-card reveal" id="stockpilot" data-category="web-apps">
                         <div class="project-image"><img src="assets/projects/stockpilot-dashboard.webp" alt="StockPilot inventory management dashboard" loading="lazy"></div>
                         <p class="project-label">Portfolio demo · Inventory management</p>
                         <h3>StockPilot</h3>
@@ -277,7 +283,7 @@
                             <a class="btn btn-soft" href="https://github.com/Seaji06/Portfolio/tree/main/projects/stockpilot" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </article>
-                    <article class="card project-card reveal" id="serviceflow">
+                    <article class="card project-card reveal" id="serviceflow" data-category="web-apps">
                         <div class="project-image"><img src="assets/projects/serviceflow-dashboard.webp" alt="ServiceFlow CRM dashboard" loading="lazy"></div>
                         <p class="project-label">Portfolio demo · Service business CRM</p>
                         <h3>ServiceFlow</h3>
@@ -303,7 +309,7 @@
                             <a class="btn btn-soft" href="https://github.com/Seaji06/Portfolio/tree/main/projects/serviceflow" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </article>
-                    <article class="card project-card reveal" id="bookease">
+                    <article class="card project-card reveal" id="bookease" data-category="web-apps">
                         <div class="project-image"><img src="assets/projects/bookease-dashboard.webp" alt="BookEase appointment management dashboard" loading="lazy"></div>
                         <p class="project-label">Portfolio demo · Appointment booking</p>
                         <h3>BookEase</h3>
@@ -329,7 +335,7 @@
                             <a class="btn btn-soft" href="https://github.com/Seaji06/Portfolio/tree/main/projects/bookease" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </article>
-                    <article class="card project-card reveal" id="leadflow">
+                    <article class="card project-card reveal" id="leadflow" data-category="automation">
                         <div class="project-image"><img src="assets/projects/leadflow-dashboard.svg" alt="LeadFlow lead intake workflow dashboard preview" loading="lazy"></div>
                         <p class="project-label">Interactive prototype · Lead intake automation</p>
                         <h3>LeadFlow</h3>
@@ -354,7 +360,7 @@
                             <a class="btn btn-soft" href="https://github.com/Seaji06/Portfolio/tree/main/projects/leadflow" target="_blank" rel="noopener noreferrer">Source</a>
                         </div>
                     </article>
-                    <article class="card reveal">
+                    <article class="card reveal" data-category="web-apps">
                         <p class="project-label">Full-stack</p>
                         <h3>CodingNexus</h3>
                         <p>
@@ -371,7 +377,7 @@
                             <a class="btn btn-ghost" href="https://codingnexus.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                         </div>
                     </article>
-                    <article class="card reveal">
+                    <article class="card reveal" data-category="automation">
                         <p class="project-label">Automation</p>
                         <h3>Browser automation system</h3>
                         <p>
@@ -384,7 +390,7 @@
                             <span class="chip">Tkinter</span>
                         </div>
                     </article>
-                    <article class="card reveal">
+                    <article class="card reveal" data-category="python-tools">
                         <p class="project-label">Python</p>
                         <h3>Real-time audio processing application</h3>
                         <p>
