@@ -616,12 +616,16 @@
                         </div>
                     </div>
                     <form class="contact-form" id="project-inquiry-form">
+                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                        <input type="hidden" name="subject" value="New project inquiry from your portfolio">
+                        <input type="hidden" name="from_name" value="Portfolio Contact Form">
                         <div class="form-row"><label for="inquiry-name">Your name</label><input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Smith" required></div>
                         <div class="form-row"><label for="inquiry-email">Email address</label><input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
                         <div class="form-row"><label for="inquiry-type">What do you need?</label><select id="inquiry-type" name="project" required><option value="" selected disabled>Select a project type</option><option>Business website</option><option>Web application / dashboard</option><option>Workflow automation</option><option>API integration</option><option>Fixes or improvements</option><option>Other / not sure yet</option></select></div>
                         <div class="form-row"><label for="inquiry-budget">Estimated budget <span>(optional)</span></label><select id="inquiry-budget" name="budget"><option value="">Not sure yet</option><option>Under $500</option><option>$500–$1,000</option><option>$1,000–$3,000</option><option>$3,000+</option></select></div>
                         <div class="form-row form-row-full"><label for="inquiry-message">Tell me about your project</label><textarea id="inquiry-message" name="message" rows="4" placeholder="What are you trying to build or improve?" required></textarea></div>
-                        <div class="form-submit-row"><button class="btn btn-primary" type="submit">Send project inquiry <span aria-hidden="true">→</span></button><p>Opens your email app with the details ready to send. No account or signup needed.</p></div>
+                        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+                        <div class="form-submit-row"><button class="btn btn-primary" id="inquiry-submit" type="submit">Send project inquiry <span aria-hidden="true">→</span></button><p>Sent securely through Web3Forms. No account or signup needed.</p></div>
                         <p class="form-status" id="inquiry-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
