@@ -25,6 +25,7 @@
     .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-left:20px}
     .callout{padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface)}
     .callout strong{color:var(--text)}
+    .case-screenshot{margin:30px 0 0}.case-screenshot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 50px rgba(20,30,45,.10)}.case-screenshot figcaption{margin-top:9px;color:var(--faint);font-size:.82rem}
     .case-footer{padding:34px 0 54px;color:var(--faint);font-size:.9rem}
     @media(max-width:700px){.case-grid,.feature-list{grid-template-columns:1fr}.case-hero{padding-top:48px}.case-nav{align-items:flex-start}}
   </style>
@@ -39,6 +40,7 @@
       <p class="kicker">Portfolio project · Case study</p>
       <h1>BookEase — Appointment Booking Demo</h1>
       <p class="lede">A browser-based appointment management workspace for small service businesses. It brings bookings, customer records, service details, and team availability into one place.</p>
+      <figure class="case-screenshot"><img src="../../assets/projects/bookease-dashboard.webp" alt="BookEase appointment dashboard showing bookings and business summary"><figcaption>BookEase dashboard · Sample appointments and records</figcaption></figure>
       <div class="case-meta">
         <span>HTML</span><span>CSS</span><span>Vanilla JavaScript</span><span>IndexedDB</span><span>localStorage</span><span>Responsive UI</span>
       </div>
@@ -65,6 +67,13 @@
         <article class="case-card"><h3>Team directory</h3><p>Maintain team member details, roles, and specialties used when assigning appointments.</p></article>
         <article class="case-card"><h3>Dashboard and controls</h3><p>Review today's and upcoming bookings, customer totals, and booking value; use search, filters, theme switching, and sample-data reset.</p></article>
       </div>
+    </section>
+
+    <section class="case-section">
+      <p class="kicker">Practical result</p>
+      <h2>Make scheduling conflicts visible before a booking is saved.</h2>
+      <p>The demo brings customer, service, staff, and appointment records together. Its scheduling checks prevent a team member from being assigned to overlapping active appointments at the same date and time, while filters and status tracking help visitors review the schedule.</p>
+      <p>This is a functional result within the prototype, not a claim about measured reductions in missed appointments or a live booking service.</p>
     </section>
 
     <section class="case-section">
