@@ -29,7 +29,6 @@ Then open `http://localhost:4173`.
 - Page copy and structure: `index.html`
 - Visual design: `styles.css`
 - Navigation / motion: `script.js`
-- Resume: available upon request
 
 ## Stack
 
