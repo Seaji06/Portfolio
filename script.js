@@ -149,7 +149,10 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
   const sections = [...document.querySelectorAll("section[id]")];
