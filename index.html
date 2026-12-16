@@ -66,7 +66,7 @@
             <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
                 <span aria-hidden="true"></span>
             </button>
-            <ul class="nav-links" id="nav-links">
+            <ul class="nav-links" id="nav-links" aria-label="Main navigation">
                 <li><a href="#about">About</a></li>
                 <li><a href="#build">Services</a></li>
                 <li><a href="#work">Work</a></li>
@@ -254,15 +254,15 @@
                     <button class="work-filter" type="button" data-filter="automation" aria-pressed="false">Automation</button>
                     <button class="work-filter" type="button" data-filter="python-tools" aria-pressed="false">Python tools</button>
                 </div>
-                <div class="work-carousel" aria-label="Selected projects">
+                <div class="work-carousel" role="region" aria-label="Selected projects">
                     <div class="work-carousel-controls">
-                        <span class="work-carousel-count" id="work-carousel-count">01 / 08</span>
+                        <span class="work-carousel-count" id="work-carousel-count" aria-live="polite" aria-atomic="true">01 / 08</span>
                         <div class="work-carousel-arrows">
                             <button class="work-arrow" id="work-prev" type="button" aria-label="Previous projects" disabled>‹</button>
                             <button class="work-arrow" id="work-next" type="button" aria-label="Next projects">›</button>
                         </div>
                     </div>
-                    <div class="work-carousel-viewport" id="work-carousel-viewport">
+                    <div class="work-carousel-viewport" id="work-carousel-viewport" tabindex="0" role="group" aria-label="Project cards. Scroll horizontally to browse.">
                         <div class="selected-grid work-carousel-track" id="work-carousel-track">
                     <article class="card project-card project-experience reveal" data-category="web-apps">
                         <p class="project-label">SaaS platform · Full-stack contribution</p>
